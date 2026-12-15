@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: read
+  # Needed by the self re-enable step below.
+  actions: write
 
 jobs:
   keepalive:
@@ -25,3 +27,15 @@ jobs:
             --request POST \
             --header "Authorization: Bearer ${KEEPALIVE_TOKEN}" \
             https://psk95-portfolio-rag-api.hf.space/health/neo4j
+
+      # GitHub disables scheduled workflows after 60 days without repo activity
+      # (that is how the old Aura instance got paused and deleted). Re-enabling
+      # this workflow via the API on every run resets that timer without
+      # creating commits (which would also trigger Vercel redeploys).
+      - name: Keep this scheduled workflow enabled
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method PUT \
+            "repos/${{ github.repository }}/actions/workflows/keep-neo4j-active.yml/enable"
