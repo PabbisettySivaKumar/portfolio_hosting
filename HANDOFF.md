@@ -4,6 +4,29 @@ This document summarizes the current state of the portfolio project so another A
 assistant or developer can continue from here. It reflects the **actual on-disk
 layout** as of the latest update.
 
+## Update (2026-12-16) — Neo4j Aura instance recreated
+
+- **What happened:** GitHub disabled the scheduled `keep-neo4j-active` workflow
+  after 60 days without repo commits (last run 2026-11-11). With no pings, the
+  Aura Free instance was paused and then deleted.
+- **Recovery:** a new Aura instance was created and loaded with
+  `scripts/ingest.py --force` (14 chunks; the vector index is created
+  automatically). Nothing was lost, because Neo4j only holds data derived from
+  `portfolio-rag-api/content/*.md`. HF Space secrets were updated and the Space
+  was factory-rebooted.
+- **`NEO4J_USERNAME` is now the instance ID**, not `neo4j`. Newer Aura instances
+  issue the instance ID as the username; always take it from the downloaded
+  credentials file.
+- **Keepalive can't be disabled for inactivity anymore:** the workflow now
+  re-enables itself through the GitHub API on every run (needs `actions: write`),
+  which resets the 60-day timer without dummy commits.
+- **`KEEPALIVE_TOKEN` rotated** (HF Space + GitHub `NEO4J_KEEPALIVE_TOKEN`). The
+  old value had been committed to this file. Never paste real secret values into
+  docs.
+- **Gemini key replaced:** the old key's prepaid AI Studio credits ran out
+  (`402 RESOURCE_EXHAUSTED`), which takes `/chat` down entirely. It was replaced
+  with a free-tier key.
+
 ## Update (2026-08-11) — Visitor Analytics & MongoDB Persistence
 
 - **MongoDB Integration (`lib/mongodb.ts`)**: Integrated MongoDB Atlas database persistence for site visits (`portfolio.visits` collection).
@@ -285,7 +308,7 @@ Required Neo4j env vars:
 
 ```env
 NEO4J_URI=
-NEO4J_USERNAME=neo4j
+NEO4J_USERNAME=             # from the Aura credentials file (newer instances: the instance ID)
 NEO4J_PASSWORD=
 ```
 
@@ -425,6 +448,14 @@ siva-portfolio/.github/workflows/keep-neo4j-active.yml
 
 This requires the `KEEPALIVE_TOKEN` env var on the backend (must be >= 32 chars,
 enforced in `app/config.py`) and a matching secret for the workflow.
+
+GitHub disables scheduled workflows after 60 days without repo activity, so the
+workflow's last step (`if: always()`) re-enables itself via
+`PUT /repos/{repo}/actions/workflows/keep-neo4j-active.yml/enable`. If it ever
+shows as disabled anyway, run
+`gh workflow enable keep-neo4j-active.yml -R PabbisettySivaKumar/portfolio_hosting`.
+Aura Free pauses an idle instance and deletes it if it stays paused, so a
+disabled keepalive eventually means a deleted database.
 
 > [!NOTE]
 > **Troubleshooting 401 Unauthorized errors:**
@@ -577,7 +608,7 @@ Add as secrets:
 ```env
 GEMINI_API_KEY=
 NEO4J_URI=
-NEO4J_USERNAME=neo4j
+NEO4J_USERNAME=             # from the Aura credentials file (newer instances: the instance ID)
 NEO4J_PASSWORD=
 KEEPALIVE_TOKEN=            # >= 32 chars; must match the GitHub Action secret
 LANGFUSE_PUBLIC_KEY=        # from your Langfuse Cloud project
