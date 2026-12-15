@@ -30,7 +30,7 @@ export const suggestions = [
   "What experience does Siva have with LangChain?",
   "Tell me about the AI Powered Reddit Analytics Pipeline",
   "What's Siva's experience with multi-agent systems?",
-  "Is Siva available for AI engineer roles?",
+  "Is Siva open to new opportunities?",
 ];
 
 export const navItems = [
@@ -316,7 +316,7 @@ export const skills = [
 
 export const education = [
   {
-    degree: "M.Tech in Computer Science",
+    degree: "M.Tech in Computational Science",
     institution: "Manipal Institute of Technology",
     period: "2018 — 2020",
     icon: GraduationCap,
@@ -330,6 +330,14 @@ export const education = [
 ];
 
 export const experience = [
+  {
+    role: "Artificial Intelligence Engineer",
+    company: "ANDPAYMENTS",
+    period: "Sep 2026 — Present",
+    description: "Full-time AI engineering role, on-site in Noida.",
+    icon: Briefcase,
+    current: true,
+  },
   {
     role: "AI Engineer Intern",
     company: "Dotkonnekt",

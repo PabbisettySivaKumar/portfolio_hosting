@@ -14,10 +14,10 @@ export default function Hero() {
           className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-stone-800 bg-stone-900/40 text-xs font-mono text-stone-400 mb-6"
         >
           <Terminal className="w-3 h-3 text-amber-400" />
-          <span>AI Engineer Intern @ Dotkonnekt</span>
+          <span>AI Engineer @ ANDPAYMENTS</span>
           <span className="text-stone-600">·</span>
           <MapPin className="w-3 h-3" />
-          <span>Bangalore, IN</span>
+          <span>Noida, IN</span>
         </div>
 
         <h1
@@ -37,7 +37,7 @@ export default function Hero() {
         >
           AI Engineer specializing in RAG pipelines, LLM orchestration, and
           multi-agent architectures. Currently building AI products at{" "}
-          <span className="text-stone-200 font-medium">Dotkonnekt</span>.
+          <span className="text-stone-200 font-medium">ANDPAYMENTS</span>.
         </p>
 
         <div

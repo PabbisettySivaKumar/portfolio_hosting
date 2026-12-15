@@ -16,7 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Siva Kumar - AI Engineer",
   description:
-    "AI Engineer specializing in RAG pipelines, LLM orchestration, and multi-agent architectures. Currently building AI products at Dotkonnekt.",
+    "AI Engineer specializing in RAG pipelines, LLM orchestration, and multi-agent architectures. Currently building AI products at ANDPAYMENTS.",
   icons: {
     icon: "/icon.png?v=6",
     shortcut: "/favicon.ico?v=6",
