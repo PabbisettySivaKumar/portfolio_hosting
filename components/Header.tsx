@@ -74,7 +74,7 @@ export default function Header() {
             </span>
             <span className="hidden sm:inline-flex items-center gap-1.5 ml-2 text-[11px] font-mono text-stone-400 px-2 py-0.5 rounded-full border border-stone-800">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400 pulse-dot" />
-              available
+              open to offers
             </span>
           </a>
 

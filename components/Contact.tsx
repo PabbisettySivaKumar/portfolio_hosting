@@ -35,8 +35,9 @@ export default function Contact() {
               Let&apos;s build <span className="amber-text">something together.</span>
             </h2>
             <p className="mt-5 text-stone-400 text-lg leading-relaxed">
-              Open to AI Engineer roles, freelance projects, and interesting
-              problems in agentic AI. Fastest response over email.
+              Currently an AI Engineer at ANDPAYMENTS, and open to interesting
+              opportunities, freelance projects, and hard problems in agentic AI.
+              Fastest response over email.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
