@@ -316,7 +316,7 @@ export const skills = [
 
 export const education = [
   {
-    degree: "M.Tech in Computational Science",
+    degree: "M.Tech in Computer Science",
     institution: "Manipal Institute of Technology",
     period: "2018 — 2020",
     icon: GraduationCap,
